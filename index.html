@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurtleInn様へのご提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sugi: #2F4A3D;      /* 杉の深緑 */
+    --koke: #6E8C6A;      /* 苔緑 */
+    --kikko: #8B6B3F;     /* 亀甲茶 */
+    --washi: #F6F1E6;     /* 和紙生成り */
+    --mizu: #9FC2BE;      /* 川の水色 */
+    --kin: #C9A961;       /* 東照宮の金 */
+    --ink: #2A2A24;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    color:var(--ink);
+    background:var(--washi);
+    line-height:1.85;
+    letter-spacing:0.02em;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Shippori Mincho', serif;
+  }
+  img{max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background-color:var(--sugi);
+    background-image:
+      linear-gradient(60deg, rgba(201,169,97,0.12) 25%, transparent 25.5%, transparent 75%, rgba(201,169,97,0.12) 75.5%),
+      linear-gradient(-60deg, rgba(201,169,97,0.12) 25%, transparent 25.5%, transparent 75%, rgba(201,169,97,0.12) 75.5%),
+      linear-gradient(135deg, #2F4A3D 0%, #203528 100%);
+    background-size: 56px 98px, 56px 98px, cover;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    color:var(--washi);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:38%;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,0.35));
+    clip-path: polygon(0% 60%, 8% 40%, 18% 55%, 30% 30%, 42% 50%, 55% 20%, 68% 45%, 80% 25%, 92% 48%, 100% 35%, 100% 100%, 0% 100%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-10%; right:-10%;
+    width:420px; height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(201,169,97,0.55), rgba(201,169,97,0) 70%);
+    filter: blur(2px);
+  }
+  .hero-inner{position:relative; z-index:2; padding:120px 24px 90px;}
+  .badge{
+    display:inline-block;
+    font-size:0.8rem;
+    letter-spacing:0.25em;
+    border:1px solid var(--kin);
+    color:var(--kin);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 4.2vw, 3.1rem);
+    font-weight:800;
+    line-height:1.7;
+    margin-bottom:28px;
+    text-shadow:0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero h1 span{color:var(--kin);}
+  .hero p.lead{
+    font-size:1.05rem;
+    max-width:560px;
+    color:#E7E4D6;
+    margin-bottom:40px;
+  }
+  .hero .from{
+    font-size:0.95rem;
+    color:var(--mizu);
+    letter-spacing:0.1em;
+  }
+  .cta-btn{
+    display:inline-block;
+    margin-top:36px;
+    padding:16px 42px;
+    background:var(--kin);
+    color:#2A2A24;
+    font-weight:700;
+    border-radius:4px;
+    text-decoration:none;
+    box-shadow:0 10px 30px rgba(201,169,97,0.35);
+    transition:transform .25s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+
+  /* ===== SECTION COMMON ===== */
+  section{padding:96px 0;}
+  .section-title{
+    text-align:center;
+    margin-bottom:12px;
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:700;
+    color:var(--sugi);
+  }
+  .section-sub{
+    text-align:center;
+    color:#6c6c60;
+    margin-bottom:56px;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{background:#fff;}
+  .understand-card{
+    background:var(--washi);
+    border-left:4px solid var(--kikko);
+    border-radius:6px;
+    padding:26px 30px;
+    margin-bottom:18px;
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .understand-card h3{
+    font-size:1.02rem;
+    color:var(--kikko);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .understand-card p{font-size:0.92rem; color:#3c3c34;}
+  .msg-box{
+    margin-top:40px;
+    background:linear-gradient(135deg, var(--sugi), #1f3327);
+    color:var(--washi);
+    padding:34px 36px;
+    border-radius:8px;
+    font-size:0.98rem;
+  }
+  .msg-box strong{color:var(--kin);}
+
+  /* ===== TWO ANSWERS ===== */
+  .answers{background:var(--sugi); color:var(--washi);}
+  .answer-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .answer-card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(201,169,97,0.4);
+    border-radius:10px;
+    padding:34px;
+  }
+  .answer-card .tag{
+    display:inline-block;
+    font-size:0.75rem;
+    letter-spacing:0.15em;
+    color:var(--kin);
+    border:1px solid var(--kin);
+    padding:3px 12px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .answer-card h3{font-size:1.2rem; margin-bottom:14px; color:#fff;}
+  .answer-card p{font-size:0.92rem; color:#DDE4D8; margin-bottom:10px;}
+  .answer-card .price{
+    margin-top:20px;
+    padding-top:18px;
+    border-top:1px dashed rgba(255,255,255,0.3);
+    font-size:1.3rem;
+    font-family:'Shippori Mincho', serif;
+    color:var(--kin);
+  }
+  .answer-card .price small{
+    display:block;
+    font-size:0.75rem;
+    color:#cfd6c7;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    margin-top:4px;
+  }
+  .recommend-mark{
+    position:absolute;
+    transform:translate(14px,-14px);
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .values{background:#fff;}
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .value-card{
+    background:var(--washi);
+    border-radius:10px;
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+    border-top:4px solid var(--koke);
+  }
+  .value-card .num{
+    position:absolute;
+    top:-10px; right:10px;
+    font-size:4.2rem;
+    font-family:'Shippori Mincho', serif;
+    color:rgba(110,140,106,0.15);
+    font-weight:800;
+  }
+  .value-card h3{
+    font-size:1.05rem;
+    color:var(--sugi);
+    margin-bottom:10px;
+    position:relative;
+  }
+  .value-card p{font-size:0.9rem; color:#4b4b42; position:relative;}
+
+  /* ===== SCHEDULE ===== */
+  .schedule{background:linear-gradient(180deg, #fff, var(--washi));}
+  .timeline{
+    position:relative;
+    margin-top:40px;
+    padding-left:34px;
+    border-left:2px dotted var(--kikko);
+  }
+  .tl-item{
+    position:relative;
+    margin-bottom:46px;
+  }
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-42px;
+    top:4px;
+    width:16px;
+    height:16px;
+    background:var(--kin);
+    border-radius:50%;
+    border:3px solid var(--washi);
+    box-shadow:0 0 0 2px var(--kikko);
+  }
+  .tl-item .when{
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+    color:var(--kikko);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .tl-item h3{font-size:1.05rem; color:var(--sugi); margin-bottom:6px;}
+  .tl-item p{font-size:0.9rem; color:#4b4b42;}
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background-color:var(--sugi);
+    background-image:
+      linear-gradient(60deg, rgba(201,169,97,0.1) 25%, transparent 25.5%, transparent 75%, rgba(201,169,97,0.1) 75.5%),
+      linear-gradient(-60deg, rgba(201,169,97,0.1) 25%, transparent 25.5%, transparent 75%, rgba(201,169,97,0.1) 75.5%);
+    background-size:56px 98px;
+    color:var(--washi);
+    text-align:center;
+  }
+  .closing h2{font-size:clamp(1.5rem,3.4vw,2.3rem); margin-bottom:20px;}
+  .closing p{max-width:560px; margin:0 auto 36px; color:#DDE4D8; font-size:0.98rem;}
+  .closing .cta-btn{background:var(--kin); color:#2A2A24;}
+  .foot-note{
+    margin-top:50px;
+    font-size:0.78rem;
+    color:#9fb09a;
+    letter-spacing:0.08em;
+  }
+
+  footer{
+    background:#1f3327;
+    color:#8fa389;
+    text-align:center;
+    padding:26px;
+    font-size:0.78rem;
+    letter-spacing:0.1em;
+  }
+
+  @media (max-width:760px){
+    .understand-grid, .answer-grid, .value-grid{grid-template-columns:1fr;}
+    .hero-inner{padding:100px 20px 70px;}
+    section{padding:70px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <span class="badge">PROPOSAL FROM KAIROS</span>
+    <h1>亀の歩みは、遅くない。<br><span>確かに、</span>進み続ける。<br>TurtleInn様のための、信頼されるホームページへ。</h1>
+    <p class="lead">
+      日光の杉木立のように静かに佇み、川のせせらぎのように絶えず流れ続ける――。
+      そんな場所を運営されているTurtleInn様のホームページを、安心して長くお使いいただける形に整えます。
+    </p>
+    <div class="from">Kairos（Web制作・システム開発チーム）よりご提案</div>
+    <a href="#closing" class="cta-btn">お見積もりの詳細を見る</a>
+  </div>
+</div>
+
+<section class="understand">
+  <div class="wrap">
+    <h2 class="section-title">ご依頼内容、拝見いたしました</h2>
+    <p class="section-sub">turtle-nikko.com の現状について、こちらで整理いたしました</p>
+
+    <div class="understand-grid">
+      <div class="understand-card">
+        <h3>① 旧管理会社様が廃業され、ID・パスワード不明</h3>
+        <p>サイトの管理画面・FTP情報にアクセスできない状態かと思われます。まずはサーバー（GMO）側の情報をもとに、現状の正確な把握から始める必要があります。</p>
+      </div>
+      <div class="understand-card">
+        <h3>② WordPressで構築されていない</h3>
+        <p>静的HTMLや古いCMSで組まれている可能性が高く、一般的なプラグイン等でのSSL化が難しい構成と考えられます。</p>
+      </div>
+      <div class="understand-card">
+        <h3>③ PHPのバージョンが古い</h3>
+        <p>セキュリティリスクに加え、今後のサーバー仕様変更で表示が崩れる・動かなくなるリスクがあります。延命よりも作り替えが現実的です。</p>
+      </div>
+      <div class="understand-card">
+        <h3>④ サーバー・URL・IDはご自身で管理中</h3>
+        <p>これは大きな強みです。サーバーの引き継ぎ作業は発生せず、スムーズに制作・移行に着手できます。</p>
+      </div>
+    </div>
+
+    <div class="msg-box">
+      <strong>はじめてのご依頼、丁寧に進めます。</strong><br>
+      専門用語がわからなくても大丈夫です。「①SSL化できるか」「②できない場合の作り直し」どちらのご質問にも、
+      このページで具体的にお答えします。ご予算は150,000円〜200,000円とのこと、その範囲内でご満足いただける形をご提案いたします。
+    </div>
+  </div>
+</section>
+
+<section class="answers">
+  <div class="wrap">
+    <h2 class="section-title" style="color:#fff;">ご質問への回答</h2>
+    <p class="section-sub" style="color:#cfd6c7;">2つのご相談、それぞれにお答えします</p>
+
+    <div class="answer-grid">
+      <div class="answer-card">
+        <span class="tag">ご質問①への回答</span>
+        <h3>現サイトのままSSL化</h3>
+        <p>技術的には不可能ではありませんが、ID・パスワード不明かつCMS構造が不明な現状では、まず「管理画面への再アクセス」「ソースコードの解析」から着手する必要があり、工数が読みにくい作業です。</p>
+        <p>また延命してもPHPの古さは残るため、近い将来また同じ問題に直面する可能性が高いです。</p>
+        <div class="price">応急処置のみ：¥50,000〜<small>※延命措置であり、根本解決にはなりません</small></div>
+      </div>
+      <div class="answer-card" style="border-color:var(--kin);">
+        <span class="tag">ご質問②への回答・おすすめ</span>
+        <h3>同内容でのリニューアル作成</h3>
+        <p>現サイトの内容・写真・文章を活かしながら、WordPressで新しく構築します。SSL対応・スマホ対応・最新PHP対応がすべて標準で揃います。</p>
+        <p>今あるページ構成はそのまま踏襲できますので、情報の作り直しは最小限で済みます。</p>
+        <div class="price">¥180,000（税別）<small>制作期間目安：約4〜5週間</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <h2 class="section-title">Kairosがご提供できること</h2>
+    <p class="section-sub">TurtleInn様に安心してお任せいただくために</p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="num">01</span>
+        <h3>現状診断とサーバー活用</h3>
+        <p>GMOサーバーはそのまま活かし、無駄な乗り換え費用をかけません。現サイトの内容を確認し、移行の最適ルートをご提案します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">02</span>
+        <h3>SSL・スマホ対応の新サイト構築</h3>
+        <p>WordPressによる構築で、常時SSL・レスポンシブ対応・最新PHP環境を標準装備。今後のメンテナンスもしやすくなります。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">03</span>
+        <h3>女性のお客様に伝わるデザイン</h3>
+        <p>ターゲットとされる女性のお客様が「ここに泊まりたい」と感じる、温かみと清潔感のあるビジュアルに仕上げます。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">04</span>
+        <h3>わかりやすい見積もりと実績開示</h3>
+        <p>初めてのご依頼でも不安のないよう、作業内容ごとの費用内訳と、類似業種の制作実績を事前にご提示します。</p>
+      </div>
+      <div class="value-card">
+        <span class="num">05</span>
+        <h3>公開後の保守サポート</h3>
+        <p>公開して終わりにせず、更新のご相談やちょっとした修正にも継続して対応できる体制をご用意します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="wrap">
+    <h2 class="section-title">進め方・スケジュールの目安</h2>
+    <p class="section-sub">亀のように着実に、しかし滞りなく進めます</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">STEP 1　所要：約3〜5日</div>
+        <h3>ヒアリング・現状調査</h3>
+        <p>現サイトの内容確認、サーバー情報のご共有、ご要望の詳細すり合わせを行います。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">STEP 2　所要：約1週間</div>
+        <h3>構成・デザインのご提案</h3>
+        <p>ページ構成案とデザインの方向性をご提示し、ご確認いただきます。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">STEP 3　所要：約2〜3週間</div>
+        <h3>制作（WordPress構築）</h3>
+        <p>SSL対応・スマホ対応を含め、新しいサイトを構築します。既存の文章・写真を活用します。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">STEP 4　所要：約3〜5日</div>
+        <h3>最終確認・公開</h3>
+        <p>内容をご確認いただいたのち、GMOサーバー上に公開。SSL設定も合わせて完了させます。</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">STEP 5　継続</div>
+        <h3>公開後のサポート</h3>
+        <p>運用開始後も、更新や軽微な修正のご相談に継続して対応いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="closing">
+  <div class="wrap">
+    <h2>まずは、気軽にお問い合わせください</h2>
+    <p>初めてのご依頼とのこと、ご不安な点があれば何でもお聞きください。
+      現サイトを拝見した上で、ご予算（¥150,000〜¥200,000）内に収まる具体的なお見積もりを改めてご提示いたします。</p>
+    <a href="#" class="cta-btn">Kairosに相談してみる</a>
+    <p class="foot-note">TurtleInn 様　ホームページ刷新プロジェクトのご提案　/　Kairos Web制作・システム開発チーム</p>
+  </div>
+</section>
+
+<footer>
+  © Kairos - Web制作・システム開発チーム
+</footer>
+
+</body>
+</html>
